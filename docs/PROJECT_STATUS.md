@@ -57,7 +57,8 @@ Verified on the live project: 37 tables, all with RLS; 68 table policies + 4 sto
 8. No error monitoring service.
 9. App name, logo and palette are placeholders pending a brand decision.
 10. Preliminary manufacturers are not shown publicly until verified (by design).
-11. 2,259 Open Food Facts records sit in the review queue (`research_task_id = 'OFF-2026-001'`). Reviewing them one at a time is not practical; there is no bulk-review tool, and 1,750 have no category.
+11. 2,154 Open Food Facts products are public as `preliminary` (task `OFF-2026-001`); none is checked against a label, most have no ingredients or category, and non-food or wrong entries may be among them. 105 more wait in review.
+12. No screen yet to promote a preliminary product to verified or to take one down; done with SQL for now.
 
 ## Decisions needed from Marlon
 
@@ -68,7 +69,6 @@ Verified on the live project: 37 tables, all with RLS; 68 table policies + 4 sto
 5. **Anthropic API key** for label reading, and whether the default model (`claude-opus-5-5`) is acceptable on cost (not measured yet) or a cheaper one should be used.
 6. **Scientific reviewer** for the scoring methodology — required before public release.
 7. **Name and brand.**
-8. **Approve the database change** for preliminary publishing (migration `…06_preliminary_publish.sql`): Supabase asks for confirmation because it replaces a function and policies. Until it is applied to `saludable-dev`, the OFF products stay in the review queue.
 10. **Repository:** it is public; make it private? Create a `main` branch so work can go through pull requests?
 
 ## Next steps (after the decisions)
@@ -91,4 +91,4 @@ Left out (731): 273 without a name, 423 with neither nutrition nor ingredients, 
 
 The load used a temporary token-protected upload function and table, both dropped in the same transaction as the insert (the deployed ingest API has no secret key yet).
 
-Marlon chose to publish the OFF data as preliminary (decision 20). Built: migration `…06_preliminary_publish.sql` (public can read `preliminary` rows; `publish_submission(…, p_status)`; `publish_task_as_preliminary(task_id, limit)`, service-only), test `supabase/tests/20_preliminary_publish.sql`, "Datos sin verificar" warning and licence on the product page, "Sin verificar" chip in search. Lint, typecheck, unit tests, DB tests and build pass. **Not yet applied to `saludable-dev`:** the confirmation prompt went unanswered, so nothing is published.
+Marlon chose to publish the OFF data as preliminary (decision 20). Built: migration `…06_preliminary_publish.sql` (public can read `preliminary` rows; `publish_submission(…, p_status)`; `publish_task_as_preliminary(task_id, limit)`, service-only), test `supabase/tests/20_preliminary_publish.sql`, "Datos sin verificar" warning and licence on the product page, "Sin verificar" chip in search. Lint, typecheck, unit tests, DB tests and build pass. Applied to `saludable-dev` after Marlon confirmed (the live function matches the file except for stripped comments). **2,154 products are public as preliminary** (2,044 with nutrition); 105 with plausibility warnings remain in review. Checked on https://saludable-app.vercel.app: search shows the "Sin verificar" chip, product page shows the warning, source and licence.
