@@ -57,6 +57,7 @@ Verified on the live project: 37 tables, all with RLS; 68 table policies + 4 sto
 8. No error monitoring service.
 9. App name, logo and palette are placeholders pending a brand decision.
 10. Preliminary manufacturers are not shown publicly until verified (by design).
+11. 2,259 Open Food Facts records sit in the review queue (`research_task_id = 'OFF-2026-001'`). Reviewing them one at a time is not practical; there is no bulk-review tool, and 1,750 have no category.
 
 ## Decisions needed from Marlon
 
@@ -67,7 +68,9 @@ Verified on the live project: 37 tables, all with RLS; 68 table policies + 4 sto
 5. **Anthropic API key** for label reading, and whether the default model (`claude-opus-5-5`) is acceptable on cost (not measured yet) or a cheaper one should be used.
 6. **Scientific reviewer** for the scoring methodology — required before public release.
 7. **Name and brand.**
-8. **Repository:** it is public; make it private? Create a `main` branch so work can go through pull requests?
+8. **Open Food Facts licence (ODbL):** publishing this data requires visible attribution and share-alike — the part of our database derived from it must be offered under ODbL. Accept that, or use OFF only as a lead list and re-collect from labels?
+9. **OFF review policy:** verify each product against the label before publishing (slow, matches the product promise), or publish as "preliminary, community source" in bulk (needs a new, clearly labelled status in the UI)?
+10. **Repository:** it is public; make it private? Create a `main` branch so work can go through pull requests?
 
 ## Next steps (after the decisions)
 
@@ -81,3 +84,10 @@ Verified on the live project: 37 tables, all with RLS; 68 table policies + 4 sto
 
 ### Session 1 — 2026-12-17
 Workspace was an empty repository. Built everything listed above. Connected services found: Supabase org, Vercel team (no project), GitHub repo. After Marlon's approval, created Supabase project `saludable-dev` and applied all migrations; nothing else external was created or modified.
+
+### Session 2 — 2026-12-17
+Vercel project `saludable-app` deployed (https://saludable-app.vercel.app). Marlon supplied an Open Food Facts export for Costa Rica (2,990 rows). Converted with `scripts/off-to-ingest.py`, validated with the app's ingest rules, and loaded **2,259** records into staging (`submissions`, `needs_review`, task `OFF-2026-001`). Nothing was published; the public catalogue is still empty.
+
+Left out (731): 273 without a name, 423 with neither nutrition nor ingredients, 6 non-food categories, 20 bad check digit, 8 store-internal barcodes, 1 obvious non-food entry. Of the loaded records: 2,149 have nutrition, 528 ingredients, 1,952 a brand, 509 a category; 105 carry a plausibility warning. OFF's NOVA and Nutri-Score were not imported.
+
+The load used a temporary token-protected upload function and table, both dropped in the same transaction as the insert (the deployed ingest API has no secret key yet).
