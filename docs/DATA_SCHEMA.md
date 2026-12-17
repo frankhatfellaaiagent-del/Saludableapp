@@ -5,7 +5,7 @@ Source of truth: `supabase/migrations/`. This is the map.
 ## Rules that hold everywhere
 
 - Every catalogue fact links to a **source** (`sources`: type, title, URL, publisher, `retrieved_at`, license, usage permission).
-- Every catalogue entity has a **verification status**: `unverified` → `preliminary` → `verified` (or `rejected`, `outdated`). Anonymous users and consumers only see `verified`.
+- Every catalogue entity has a **verification status**: `unverified` → `preliminary` → `verified` (or `rejected`, `superseded`). Anonymous users and consumers only see `verified`.
 - Products are per **market** (`country_code`). The same GTIN is never silently reused across formulations: label changes create a new **formulation version**.
 - Pack sizes are separate **variants**; each has its own barcode(s).
 - Nothing is hard-deleted from the catalogue by the app. `audit_logs` is append-only.

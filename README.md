@@ -2,7 +2,7 @@
 
 Spanish-first food intelligence app for Costa Rica: scan a product, see what is in it, and understand it in plain language. Built to expand to the rest of Central America.
 
-> Status: **Phase 1 — internal collection tool**. Nothing is deployed. Scoring methodology is a **draft** and must not be shown publicly as final. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+> Status: **Phase 1 — internal collection tool**. A Supabase dev database exists; the app is not deployed. Scoring methodology is a **draft** and must not be shown publicly as final. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## What works today
 
