@@ -1,0 +1,39 @@
+name: Research handoff
+description: Deliver research results to engineering (see docs/RESEARCH_PROTOCOL.md)
+title: "[RES] RES-YYYY-NNN: "
+labels: ["research"]
+body:
+  - type: markdown
+    attributes: { value: "Engineering has **no access** to the research conversation. Everything needed must be in this issue. Never include invented or estimated values." }
+  - type: input
+    id: task_id
+    attributes: { label: Task ID, placeholder: RES-2026-001 }
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes: { label: Source URLs, description: One per line. }
+    validations: { required: true }
+  - type: textarea
+    id: dates
+    attributes: { label: Retrieval dates, description: ISO date per source. }
+    validations: { required: true }
+  - type: textarea
+    id: data
+    attributes: { label: Structured data, description: "Attach JSON/CSV, give the file path in docs/research/, or the batch_id returned by the ingestion API." }
+    validations: { required: true }
+  - type: dropdown
+    id: verification
+    attributes: { label: Verification status, options: ["unverified", "preliminary"] }
+    validations: { required: true }
+  - type: textarea
+    id: limitations
+    attributes: { label: Known limitations }
+    validations: { required: true }
+  - type: textarea
+    id: action
+    attributes: { label: Required engineering action }
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes: { label: Acceptance criteria }
+    validations: { required: true }

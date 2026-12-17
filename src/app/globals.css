@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/*
+ * Visual identity: "feria" — the colours of a Costa Rican farmers' market.
+ * Deep leaf green for trust, warm paper background, mango and achiote accents.
+ */
+@theme {
+  --color-paper: #faf6ee;
+  --color-card: #ffffff;
+  --color-ink: #17251f;
+  --color-muted: #5d6b64;
+  --color-line: #e4ddcf;
+  --color-leaf: #0e5a46;
+  --color-leaf-dark: #093f31;
+  --color-leaf-soft: #dcefe6;
+  --color-mango: #f2a41c;
+  --color-mango-soft: #fdf0d2;
+  --color-achiote: #c8452c;
+  --color-achiote-soft: #fbe3dc;
+  --font-sans: var(--font-body-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-display-face), ui-rounded, system-ui, sans-serif;
+  --radius-xl: 1.25rem;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
+  }
+  .btn-primary { @apply bg-leaf text-white hover:bg-leaf-dark; }
+  .btn-secondary { @apply border border-line bg-card text-ink hover:border-leaf; }
+  .btn-danger { @apply bg-achiote text-white; }
+  .card { @apply rounded-xl border border-line bg-card p-4; }
+  .field { @apply min-h-12 w-full rounded-lg border border-line bg-card px-3 text-base outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/20; }
+  .label { @apply mb-1 block text-sm font-medium text-muted; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}

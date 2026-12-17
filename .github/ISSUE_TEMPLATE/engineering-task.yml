@@ -1,0 +1,28 @@
+name: Engineering task
+description: A unit of engineering work
+title: "[ENG] "
+labels: ["engineering"]
+body:
+  - type: textarea
+    id: goal
+    attributes: { label: Goal, description: What should be true when this is done, and why. }
+    validations: { required: true }
+  - type: textarea
+    id: scope
+    attributes: { label: Scope, description: What is included and explicitly not included. }
+  - type: textarea
+    id: acceptance
+    attributes: { label: Acceptance criteria, placeholder: "- [ ] …" }
+    validations: { required: true }
+  - type: dropdown
+    id: phase
+    attributes: { label: Phase, options: ["1 Foundation", "2 Real data", "3 Methodology", "4 Consumer beta", "5 Launch", "6 Expansion"] }
+  - type: checkboxes
+    id: flags
+    attributes:
+      label: Needs approval?
+      options:
+        - label: Database migration
+        - label: Costs money / new paid service
+        - label: Production deploy
+        - label: Changes scoring rules (needs scientific review)

@@ -1,0 +1,20 @@
+name: Data quality issue
+description: Wrong, missing, outdated or duplicated product data
+title: "[DATA] "
+labels: ["data-quality"]
+body:
+  - type: input
+    id: gtin
+    attributes: { label: Barcode (GTIN) }
+  - type: input
+    id: product
+    attributes: { label: Product and brand }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes: { label: Problem, options: ["Wrong value", "Missing data", "Outdated (reformulated / new label)", "Duplicate", "Wrong pack size or market", "Wrong assessment", "Other"] }
+    validations: { required: true }
+  - type: textarea
+    id: detail
+    attributes: { label: What is wrong and what the label/source says, description: Attach a photo of the label or a source link. Do not correct from memory. }
+    validations: { required: true }

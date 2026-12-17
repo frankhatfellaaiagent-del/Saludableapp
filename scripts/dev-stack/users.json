@@ -1,0 +1,5 @@
+[
+  { "id": "00000000-0000-0000-0000-00000000000a", "email": "admin@test.local", "password": "test-admin-1", "role": "admin", "name": "Marlon (prueba)" },
+  { "id": "00000000-0000-0000-0000-00000000000c", "email": "fabian@test.local", "password": "test-collector-1", "role": "collector", "name": "Fabian (prueba)" },
+  { "id": "00000000-0000-0000-0000-00000000000d", "email": "persona@test.local", "password": "test-consumer-1", "role": "consumer", "name": "Persona usuaria (prueba)" }
+]

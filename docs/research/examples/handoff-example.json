@@ -1,0 +1,39 @@
+{
+  "_comment": "FORMAT EXAMPLE ONLY. Every value below is a placeholder, not real product data. Remove this key and replace all placeholders before sending. A placeholder GTIN will be rejected by validation.",
+  "task_id": "RES-2026-001",
+  "records": [
+    {
+      "gtin": "REPLACE_WITH_GTIN_FROM_SOURCE",
+      "market": "CR",
+      "product": {
+        "name": "REPLACE: product name as published",
+        "brand": "REPLACE: brand",
+        "manufacturer": "REPLACE: legal manufacturer name",
+        "category_slug": "otros",
+        "description": null
+      },
+      "variant": { "variant_name": null, "net_quantity": null, "net_quantity_unit": null, "packaging_type": null },
+      "ingredients_text": "REPLACE: ingredient list exactly as published, or null if not published",
+      "nutrition": {
+        "basis": "per_100g",
+        "serving_size": null, "serving_unit": null, "servings_per_container": null,
+        "energy_kcal": null, "energy_kj": null, "fat_g": null, "saturated_fat_g": null, "trans_fat_g": null,
+        "cholesterol_mg": null, "carbohydrates_g": null, "sugars_g": null, "added_sugars_g": null,
+        "fiber_g": null, "protein_g": null, "sodium_mg": null
+      },
+      "allergens": { "contains": [], "may_contain": [] },
+      "source": {
+        "type": "manufacturer_website",
+        "title": "REPLACE: page title",
+        "url": "https://example.com/REPLACE",
+        "publisher": "REPLACE: who publishes the page",
+        "retrieved_at": "2026-01-01",
+        "license": null,
+        "usage_permission": null
+      },
+      "verification_status": "unverified",
+      "confidence": null,
+      "known_limitations": "REPLACE: e.g. nutrition published per serving only; page is for another market"
+    }
+  ]
+}

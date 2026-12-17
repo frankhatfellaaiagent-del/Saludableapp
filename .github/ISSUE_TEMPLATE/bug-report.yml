@@ -1,0 +1,24 @@
+name: Bug report
+description: Something does not work as expected
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, placeholder: "1. …" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Screen / URL }
+  - type: input
+    id: device
+    attributes: { label: Device and browser, placeholder: "e.g. Samsung A54, Chrome" }
+  - type: markdown
+    attributes: { value: "Do not paste passwords, API keys or personal data. Report security problems privately to Marlon." }
