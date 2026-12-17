@@ -12,7 +12,7 @@ Phase 1 is built and passes local tests, including a full browser run of collect
 |---|---|
 | Supabase project `saludable-dev` | ref `nbmobuuaugpnmrvuqqaw`, region `us-east-1`, org "Hat Fella Productions" (Pro plan — an extra project is billed for compute; check Billing for the exact amount). URL `https://nbmobuuaugpnmrvuqqaw.supabase.co` |
 | Migrations applied | `core_schema`, `security`, `functions`, `reference_data`, `hardening` |
-| Vercel | none yet |
+| Vercel project `saludable-app` | team `hat-fella-productions`, linked to this repo; deploys on every push. Env: Supabase URL + publishable key. `SUPABASE_SECRET_KEY` and `ANTHROPIC_API_KEY` not set yet |
 
 Verified on the live project: 37 tables, all with RLS; 68 table policies + 4 storage policies; private `product-photos` bucket; reference data loaded; anonymous clients can read reference data and the (empty) verified catalogue, and are denied on staging, audit log and publish. No users exist yet.
 
