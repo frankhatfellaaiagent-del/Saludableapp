@@ -29,7 +29,7 @@ export type ProductDetail = {
   ingredients: { position: number; raw_text: string; percentage: number | null; ingredient: IngredientRow | null }[];
   nutrition: Nutrition[];
   allergens: { presence: string; name_es: string }[];
-  sources: { title: string; url: string | null; source_type: string; retrieved_at: string }[];
+  sources: { title: string; url: string | null; source_type: string; retrieved_at: string; license: string | null }[];
   formulationCount: number;
   assessment: Assessment;
   methodologyStatus: "draft" | "approved";
@@ -71,7 +71,7 @@ export async function getProductByGtin(supabase: SupabaseClient, gtin: string): 
       .eq("formulation_id", fid).order("position") : null,
     fid ? supabase.from("nutrition_facts").select("*").eq("formulation_id", fid) : null,
     fid ? supabase.from("formulation_allergens").select("presence, allergen:allergens(name_es)").eq("formulation_id", fid) : null,
-    supabase.from("product_sources").select("source:sources(title, url, source_type, retrieved_at)").eq("variant_id", summary.variant_id),
+    supabase.from("product_sources").select("source:sources(title, url, source_type, retrieved_at, license)").eq("variant_id", summary.variant_id),
     supabase.from("product_formulations").select("id", { count: "exact", head: true }).eq("variant_id", summary.variant_id),
     getActiveRules(supabase),
   ]);

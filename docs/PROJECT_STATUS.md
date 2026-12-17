@@ -68,8 +68,7 @@ Verified on the live project: 37 tables, all with RLS; 68 table policies + 4 sto
 5. **Anthropic API key** for label reading, and whether the default model (`claude-opus-5-5`) is acceptable on cost (not measured yet) or a cheaper one should be used.
 6. **Scientific reviewer** for the scoring methodology — required before public release.
 7. **Name and brand.**
-8. **Open Food Facts licence (ODbL):** publishing this data requires visible attribution and share-alike — the part of our database derived from it must be offered under ODbL. Accept that, or use OFF only as a lead list and re-collect from labels?
-9. **OFF review policy:** verify each product against the label before publishing (slow, matches the product promise), or publish as "preliminary, community source" in bulk (needs a new, clearly labelled status in the UI)?
+8. **Approve the database change** for preliminary publishing (migration `…06_preliminary_publish.sql`): Supabase asks for confirmation because it replaces a function and policies. Until it is applied to `saludable-dev`, the OFF products stay in the review queue.
 10. **Repository:** it is public; make it private? Create a `main` branch so work can go through pull requests?
 
 ## Next steps (after the decisions)
@@ -91,3 +90,5 @@ Vercel project `saludable-app` deployed (https://saludable-app.vercel.app). Marl
 Left out (731): 273 without a name, 423 with neither nutrition nor ingredients, 6 non-food categories, 20 bad check digit, 8 store-internal barcodes, 1 obvious non-food entry. Of the loaded records: 2,149 have nutrition, 528 ingredients, 1,952 a brand, 509 a category; 105 carry a plausibility warning. OFF's NOVA and Nutri-Score were not imported.
 
 The load used a temporary token-protected upload function and table, both dropped in the same transaction as the insert (the deployed ingest API has no secret key yet).
+
+Marlon chose to publish the OFF data as preliminary (decision 20). Built: migration `…06_preliminary_publish.sql` (public can read `preliminary` rows; `publish_submission(…, p_status)`; `publish_task_as_preliminary(task_id, limit)`, service-only), test `supabase/tests/20_preliminary_publish.sql`, "Datos sin verificar" warning and licence on the product page, "Sin verificar" chip in search. Lint, typecheck, unit tests, DB tests and build pass. **Not yet applied to `saludable-dev`:** the confirmation prompt went unanswered, so nothing is published.

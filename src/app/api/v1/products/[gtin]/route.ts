@@ -7,7 +7,7 @@ import { getProductByGtin } from "@/lib/catalog";
 /**
  * GET /api/v1/products/{gtin} — public, read-only product lookup.
  * Same data and assessment as the web page; intended for the future
- * native apps. Only verified records are visible (enforced by RLS).
+ * native apps. Only published (verified or preliminary) records are visible (enforced by RLS).
  */
 export async function GET(_: Request, { params }: { params: Promise<{ gtin: string }> }) {
   const check = checkGtin((await params).gtin);

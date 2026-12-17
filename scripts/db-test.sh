@@ -31,3 +31,4 @@ for f in "$ROOT"/supabase/tests/[1-9]*.sql; do
   echo "→ test $(basename "$f")"
   "${PSQL[@]}" -f "$f"
 done
+echo "ALL DATABASE TESTS PASSED"

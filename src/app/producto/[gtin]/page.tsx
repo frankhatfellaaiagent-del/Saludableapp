@@ -76,6 +76,11 @@ export default async function ProductPage({ params }: Params) {
         </div>
       </header>
 
+      {!a.data_quality.verified && (
+        <p className="rounded-xl border border-mango bg-mango-soft p-3 text-sm">
+          <strong>Datos sin verificar.</strong> Esta información viene de una fuente externa y todavía no la comparamos con la etiqueta. Puede tener errores: revisá siempre el empaque.
+        </p>
+      )}
       {preliminary && (
         <p className="rounded-lg bg-mango-soft p-3 text-sm">
           <strong>Evaluación preliminar.</strong> {a.disclaimer_es}
@@ -187,6 +192,7 @@ export default async function ProductPage({ params }: Params) {
           {product.sources.map((src, i) => (
             <li key={i}>
               {SOURCE_ES[src.source_type] ?? src.source_type}: {src.url ? <a className="text-leaf underline" href={src.url} rel="noopener noreferrer nofollow" target="_blank">{src.title}</a> : src.title}
+              {src.license && <span className="text-muted"> · licencia {src.license}</span>}
               <span className="text-muted"> · consultado el {new Date(src.retrieved_at).toLocaleDateString("es-CR", { timeZone: "America/Costa_Rica" })}</span>
             </li>
           ))}

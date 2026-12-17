@@ -188,4 +188,4 @@ do $$ begin
   values ('research_api', 'needs_review', '7441001600029', '{"product": {"name": "x"}}');
 end $$;
 
-\echo 'ALL DATABASE TESTS PASSED'
+

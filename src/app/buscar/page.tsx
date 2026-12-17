@@ -46,6 +46,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                   {[r.brand_name, r.variant_name, formatQuantity(r)].filter(Boolean).join(" · ")}
                 </span>
               </span>
+              {r.verification_status !== "verified" && <span className="chip shrink-0 bg-mango-soft text-ink">Sin verificar</span>}
               <span aria-hidden className="text-leaf">›</span>
             </Link>
           </li>

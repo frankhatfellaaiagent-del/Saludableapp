@@ -53,7 +53,8 @@ The ingredient/additive dictionaries are **empty**. They must be filled from cit
 
 | Object | Purpose |
 |---|---|
-| `publish_submission(id, nova, notes)` | The only path staging → catalogue. Admin/service only |
+| `publish_submission(id, nova, notes, status)` | The only path staging → catalogue. Admin/service only. `status` = `verified` (default) or `preliminary` |
+| `publish_task_as_preliminary(task_id, limit)` | Bulk preliminary publish of one research task. Service only |
 | `reject_submission(id, reason, duplicate)` | Close a submission |
 | `search_products(q, max_results)` | Accent-insensitive fuzzy search (pg_trgm) |
 | `variant_summary` (view) | Flat product+brand+barcode view; respects the caller's RLS |
